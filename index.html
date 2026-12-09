@@ -1,11 +1,78 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>landing page</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <h1>Sorter</h1>
-    </body>
-    <script src="script.js"></script>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Expense Organizer — Sorting Mini Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Daily Expense & Bill Organizer</h1>
+      <p>Real-life sorting using Bubble, Selection & Insertion Sort</p>
+    </header>
+
+    <!-- Add Expense Section -->
+    <section class="card">
+      <h2>Add Expense</h2>
+      <div class="row">
+        <input type="text" id="itemName" placeholder="Expense name (e.g., Bus Ticket)" />
+        <input type="number" id="itemAmount" placeholder="Amount (₹)" min="1" />
+        <button id="addBtn">Add</button>
+      </div>
+    </section>
+
+    <!-- Sort Controls -->
+    <section class="card">
+      <h2>Sort Expenses</h2>
+      <div class="row">
+        <select id="algorithm">
+          <option value="insertion">Insertion Sort (Best for adding new items)</option>
+          <option value="selection">Selection Sort (Picks lowest cost first)</option>
+          <option value="bubble">Bubble Sort (Adjacent neighbor swaps)</option>
+        </select>
+        <select id="order">
+          <option value="asc">Lowest to Highest</option>
+          <option value="desc">Highest to Lowest</option>
+        </select>
+        <button id="sortBtn" class="primary">Sort Now</button>
+        <button id="resetBtn" class="secondary">Reset Sample</button>
+      </div>
+    </section>
+
+    <!-- Metrics & Explanation -->
+    <section class="card info-box" id="infoBox">
+      <div class="badges">
+        <span class="badge" id="timeBadge">Time: —</span>
+        <span class="badge" id="spaceBadge">Space: O(1)</span>
+        <span class="badge" id="compBadge">Comparisons: 0</span>
+        <span class="badge" id="swapBadge">Swaps/Shifts: 0</span>
+      </div>
+      <p id="explanation">Choose a sorting method and click <strong>Sort Now</strong> to organize your expenses.</p>
+    </section>
+
+    <!-- Expense Table -->
+    <section class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Expense Item</th>
+            <th>Amount (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="expenseTable"></tbody>
+      </table>
+      <div class="total-row">
+        Total Spend: <strong>₹<span id="totalAmount">0</span></strong>
+      </div>
+      <div class="reset_all">
+        <button id="resetAllBtn" class="secondary" onclick="resetAllExpenses()">Reset All Expenses</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
