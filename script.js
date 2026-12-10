@@ -1,7 +1,5 @@
-const defaultExpenses = [
-];
 
-let expenses = [...defaultExpenses];
+let expenses = [];
 
 const tableBody = document.getElementById("expenseTable");
 const totalSpan = document.getElementById("totalAmount");
@@ -10,15 +8,6 @@ const spaceBadge = document.getElementById("spaceBadge");
 const compBadge = document.getElementById("compBadge");
 const swapBadge = document.getElementById("swapBadge");
 const explanationEl = document.getElementById("explanation");
-
-function resetAllExpenses() {
-  expenses = [];
-  renderTable(expenses);
-  timeBadge.textContent = "Time: —";
-  compBadge.textContent = "Comparisons: 0";
-  swapBadge.textContent = "Swaps/Shifts: 0";
-  explanationEl.textContent = "All expenses have been reset. You can now add new expenses.";
-}
 
 function renderTable(list) {
   tableBody.innerHTML = "";
@@ -177,12 +166,12 @@ document.getElementById("sortBtn").addEventListener("click", () => {
 });
 
 document.getElementById("resetBtn").addEventListener("click", () => {
-  expenses = [...defaultExpenses];
+  expenses = [];
   renderTable(expenses);
   timeBadge.textContent = "Time: —";
   compBadge.textContent = "Comparisons: 0";
   swapBadge.textContent = "Swaps/Shifts: 0";
-  explanationEl.textContent = "Sample expenses restored. Pick a sorting algorithm and click Sort Now.";
+  explanationEl.textContent = "All expenses restored. Pick a sorting algorithm and click Sort Now.";
 });
 
 // Initial render
